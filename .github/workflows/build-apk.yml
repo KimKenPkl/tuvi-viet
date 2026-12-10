@@ -34,14 +34,14 @@ jobs:
       # Runner ubuntu-latest đã có Android SDK tại $ANDROID_HOME; không dùng
       # android-actions/setup-android@v3 vì bản đó cố cài package "tools"
       # đã bị Google khai tử (lỗi ở run 48459022794).
-      - name: Install Android SDK 37 platform
+      - name: Install Android SDK 36 platform
         run: |
           SDKMANAGER="$(command -v sdkmanager || find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools" -name sdkmanager -type f | head -n 1)"
           echo "sdkmanager: $SDKMANAGER"
           "$SDKMANAGER" --version
           yes | "$SDKMANAGER" --licenses || true
-          "$SDKMANAGER" "platform-tools" "platforms;android-37"
-          "$SDKMANAGER" "build-tools;37.0.0" || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-36"
+          "$SDKMANAGER" "build-tools;36.0.0" || true
 
       - name: Install JS dependencies
         run: npm ci
