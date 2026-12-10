@@ -7,6 +7,7 @@
  */
 
 import { astro } from 'iztro';
+import { ngayDuongChoEngineCN } from './lichViet';
 import {
   BRANCH_VI,
   FIVE_ELEMENTS_VI,
@@ -218,7 +219,10 @@ export function lapLaSo(input: BirthInput): LaSo {
     const [y, m, d] = ngayDung.split('-').map(Number);
     a = astro.byLunar(`${y}-${m}-${d}`, gioDung, gender as any, !!thangNhuan, true, 'zh-CN' as any);
   } else {
-    const [y, m, d] = ngayDung.split('-').map(Number);
+    // Ngày âm của iztro mặc định theo lịch TQ (UTC+8); trong khoảng lệch
+    // VN-CN, đưa ngày dương +1 để iztro an sao theo đúng tháng/ngày âm VN.
+    // Ngày hiển thị (duongLich) vẫn giữ ngày dương gốc ở dưới.
+    const [y, m, d] = ngayDuongChoEngineCN(ngayDung).split('-').map(Number);
     a = astro.bySolar(`${y}-${m}-${d}`, gioDung, gender as any, true, 'zh-CN' as any);
   }
 
@@ -289,9 +293,6 @@ export function lapLaSo(input: BirthInput): LaSo {
 
 export const cungTheoTen = (ls: LaSo, ten: string): Cung | undefined =>
   ls.cung.find((c) => c.ten === ten);
-
-export const cungTheoChi = (ls: LaSo, chi: string): Cung | undefined =>
-  ls.cung.find((c) => c.chi === chi);
 
 /**
  * Tam phương tứ chính của một cung:

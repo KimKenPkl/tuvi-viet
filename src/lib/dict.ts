@@ -211,17 +211,6 @@ export const PALACE_VI: Record<string, string> = {
   来因: 'Lai Nhân',
 };
 
-/** Độ sáng của sao */
-export const BRIGHTNESS_VI: Record<string, string> = {
-  庙: 'Miếu',
-  旺: 'Vượng',
-  得: 'Đắc',
-  利: 'Lợi',
-  平: 'Bình',
-  不: 'Bất',
-  陷: 'Hãm',
-};
-
 /** Tứ hoá */
 export const MUTAGEN_VI: Record<string, string> = {
   禄: 'Lộc',
@@ -307,10 +296,6 @@ export function vi(map: Record<string, string>, key: string | undefined | null):
   return map[key] ?? key;
 }
 
-export const starVi = (k?: string | null) => vi(STAR_VI, k);
-export const palaceVi = (k?: string | null) => vi(PALACE_VI, k);
-export const brightnessVi = (k?: string | null) => vi(BRIGHTNESS_VI, k);
-export const mutagenVi = (k?: string | null) => vi(MUTAGEN_VI, k);
 export const stemVi = (k?: string | null) => vi(STEM_VI, k);
 export const branchVi = (k?: string | null) => vi(BRANCH_VI, k);
 

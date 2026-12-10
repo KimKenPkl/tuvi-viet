@@ -190,12 +190,3 @@ export function gieoQue(rng: () => number = Math.random): KetQuaGieo {
 }
 
 export const TEN_HAO = ['Sơ', 'Nhị', 'Tam', 'Tứ', 'Ngũ', 'Thượng'];
-
-export const NGHIA_HOA_DONG = [
-  'Sơ hào: việc còn ở giai đoạn đầu, nên thận trọng.',
-  'Nhị hào: việc đang ở nội bộ, nên lo bên trong trước.',
-  'Tam hào: dễ gặp trở ngại ở bước chuyển, cần bình tĩnh.',
-  'Tứ hào: việc đã ra ngoài, nên xem lại quan hệ và cách phối hợp.',
-  'Ngũ hào: vị trí chủ đạo, kết quả tuỳ cách dùng quyền.',
-  'Thượng hào: việc đã tới cuối, nên biết dừng đúng lúc.',
-];

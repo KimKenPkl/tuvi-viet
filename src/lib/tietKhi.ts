@@ -243,9 +243,3 @@ export function tietKhiKeTiep(ngay: Date): ChuKyTietKhi {
 
   return { hienTai, keTiep, conLai: soNgayGiua(khoa, keTiep.ngay) };
 }
-
-/** Ngày bắt đầu của một tiết trong năm, dùng cho lịch. */
-export function ngayBatDau(ngay: Date, ten: string): string | null {
-  const t = tietKhiTrongNam(ngay.getFullYear()).find((x) => x.ten === ten);
-  return t ? t.ngay : null;
-}

@@ -209,21 +209,3 @@ export function tinhCanLuong(v: DauVaoCanLuong): KetQuaCanLuong {
     muc: mucTheo(tongMuoi),
   };
 }
-
-/** Lấy dữ liệu từ lá số đã lập (chính xác hơn vì đã quy đổi âm lịch). */
-export function tuLaSo(
-  ls: {
-    amLichSo: { ngay: number; thang: number; nam: number };
-    gio: { index: number };
-    gioiTinh: 'Nam' | 'Nữ';
-  },
-): KetQuaCanLuong {
-  const gioChi = CHI[ls.gio.index % 12];
-  return tinhCanLuong({
-    ngay: ls.amLichSo.ngay,
-    thang: ls.amLichSo.thang,
-    nam: ls.amLichSo.nam,
-    gioChi,
-    gioiTinh: ls.gioiTinh,
-  });
-}

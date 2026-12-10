@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Tử Vi Việt</string>
+    <string name="title_activity_main">Tử Vi Việt</string>
+    <string name="package_name">com.kimken.tuviviet</string>
+    <string name="custom_url_scheme">com.kimken.tuviviet</string>
+</resources>

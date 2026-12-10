@@ -21,17 +21,6 @@ export type DuNien =
   | 'Lục Sát'
   | 'Họa Hại';
 
-export const QUAI: readonly Quai[] = [
-  'Càn',
-  'Khảm',
-  'Cấn',
-  'Chấn',
-  'Tốn',
-  'Ly',
-  'Khôn',
-  'Đoài',
-];
-
 export const NGU_HANH_QUAI: Record<Quai, 'Kim' | 'Thủy' | 'Mộc' | 'Hỏa' | 'Thổ'> = {
   Càn: 'Kim',
   Đoài: 'Kim',

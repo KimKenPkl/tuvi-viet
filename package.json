@@ -9,9 +9,11 @@
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
-    "test": "tsx src/lib/__tests__/engine.test.ts && tsx src/lib/__tests__/amlich.test.ts && tsx src/lib/__tests__/canChi.test.ts && tsx src/lib/__tests__/dongPhuong.test.ts && tsx src/lib/__tests__/soSim.test.ts && tsx src/lib/__tests__/tuoiHan.test.ts && tsx src/lib/__tests__/tietKhi.test.ts && tsx src/lib/__tests__/kinhDich.test.ts && tsx src/lib/__tests__/phiTinh.test.ts && tsx src/lib/__tests__/phiTinhThoiGian.test.ts && tsx src/lib/__tests__/theQuai.test.ts && tsx src/lib/__tests__/tuThien.test.ts && tsx src/lib/__tests__/ai.test.ts && tsx src/lib/__tests__/render.test.tsx"
+    "test": "tsx src/lib/__tests__/engine.test.ts && tsx src/lib/__tests__/amlich.test.ts && tsx src/lib/__tests__/canChi.test.ts && tsx src/lib/__tests__/dongPhuong.test.ts && tsx src/lib/__tests__/soSim.test.ts && tsx src/lib/__tests__/tuoiHan.test.ts && tsx src/lib/__tests__/tietKhi.test.ts && tsx src/lib/__tests__/kinhDich.test.ts && tsx src/lib/__tests__/phiTinh.test.ts && tsx src/lib/__tests__/phiTinhThoiGian.test.ts && tsx src/lib/__tests__/theQuai.test.ts && tsx src/lib/__tests__/tuThien.test.ts && tsx src/lib/__tests__/ai.test.ts && tsx src/lib/__tests__/render.test.tsx && tsx src/lib/__tests__/lichViet.test.ts && tsx src/lib/__tests__/thanSoHoc.test.ts && tsx src/lib/__tests__/cungHoangDao.test.ts && tsx src/lib/__tests__/chiTay.test.ts"
   },
   "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
     "html-to-image": "^1.11.13",
     "iztro": "^2.6.4",
     "jspdf": "^4.2.1",
@@ -20,6 +22,7 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.1.1",
     "@types/node": "^26.6.6",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",

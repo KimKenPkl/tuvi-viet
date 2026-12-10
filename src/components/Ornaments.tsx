@@ -82,21 +82,6 @@ export function BaguaRing({ className = '' }: SvgProps) {
   );
 }
 
-/** Góc trang trí cho khung lá số */
-export function CornerMark({ className = '' }: SvgProps) {
-  return (
-    <svg className={`ornament ornament-corner ${className}`} viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M1 9V5a4 4 0 0 1 4-4h4M1 9l2-2M9 1L7 3"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.1"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
 /** Đường phân cách có hoa văn */
 export function Divider({ className = '' }: SvgProps) {
   return (

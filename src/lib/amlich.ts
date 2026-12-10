@@ -7,7 +7,7 @@
  * mạng và không phụ thuộc thêm thư viện nào.
  */
 
-import { solar2lunar } from 'lunar-lite';
+import { vnSolar2Lunar } from './lichViet';
 
 export const CAN = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'] as const;
 export const CHI = [
@@ -125,7 +125,7 @@ export function amLichCuaNgay(ngayDuong: Date): AmLich {
   const mm = ngayDuong.getMonth() + 1;
   const yy = ngayDuong.getFullYear();
 
-  const lunar = solar2lunar(`${yy}-${mm}-${dd}`);
+  const lunar = vnSolar2Lunar(`${yy}-${mm}-${dd}`);
   const jd = jdFromDate(dd, mm, yy);
   const chiNgay = mod(jd + 1, 12);
   const truc = trucCuaNgay(chiNgay, lunar.lunarMonth);

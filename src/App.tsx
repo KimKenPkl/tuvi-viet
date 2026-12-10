@@ -10,6 +10,9 @@ import CareerOrientation from './components/CareerOrientation';
 import VanHanPanel from './components/VanHanPanel';
 import XemNgayPanel from './components/XemNgayPanel';
 import XemTuoiPanel from './components/XemTuoiPanel';
+import ThanSoHocPanel from './components/ThanSoHocPanel';
+import CungHoangDaoPanel from './components/CungHoangDaoPanel';
+import ChiTayPanel from './components/ChiTayPanel';
 import AiPanel from './components/AiPanel';
 import { StarField, Divider } from './components/Ornaments';
 import LinhVat from './components/LinhVat';
@@ -85,6 +88,19 @@ function slug(s: string): string {
     .toLowerCase();
 }
 
+function duongLichSangISO(duongLich: string): string {
+  const [d, m, y] = duongLich.split('/');
+  if (!d || !m || !y) return '';
+  return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
+}
+
+/** Ngày sinh dương lịch ISO để điền sẵn Thần Số Học / Cung Hoàng Đạo. */
+function ngayISOTuLaSo(input: BirthInput | null, laSo: LaSo | null): string {
+  if (input?.lich === 'duong') return input.ngay;
+  if (laSo) return duongLichSangISO(laSo.duongLich);
+  return input?.ngay ?? '';
+}
+
 export default function App() {
   const [laSo, setLaSo] = useState<LaSo | null>(null);
   const [input, setInput] = useState<BirthInput | null>(null);
@@ -98,6 +114,9 @@ export default function App() {
   const [moVanHan, setMoVanHan] = useState(false);
   const [moXemNgay, setMoXemNgay] = useState(false);
   const [moXemTuoi, setMoXemTuoi] = useState(false);
+  const [moThanSo, setMoThanSo] = useState(false);
+  const [moCung, setMoCung] = useState(false);
+  const [moChiTay, setMoChiTay] = useState(false);
   const [daLuu, setDaLuu] = useState(false);
   const [dangXuatAnh, setDangXuatAnh] = useState(false);
   const [dangXuatPdf, setDangXuatPdf] = useState(false);
@@ -170,6 +189,9 @@ export default function App() {
       else if (mo === 'lich-su') setMoLichSu(true);
       else if (mo === 'xem-ngay') setMoXemNgay(true);
       else if (mo === 'van-han') setMoVanHan(true);
+      else if (mo === 'than-so') setMoThanSo(true);
+      else if (mo === 'cung-hoang-dao') setMoCung(true);
+      else if (mo === 'chi-tay') setMoChiTay(true);
     };
     moTheoUrl();
     window.addEventListener('tuvi:dieu-huong', moTheoUrl);
@@ -355,6 +377,9 @@ export default function App() {
           {laSo && <button onClick={() => setMoVanHan(true)}>Vận hạn</button>}
           <button onClick={() => setMoXemNgay(true)}>Xem ngày</button>
           <button onClick={() => setMoXemTuoi(true)}>Xây nhà/Cưới hỏi</button>
+          <button onClick={() => setMoThanSo(true)}>Thần số học</button>
+          <button onClick={() => setMoCung(true)}>Cung hoàng đạo</button>
+          <button onClick={() => setMoChiTay(true)}>Chỉ tay</button>
           <LienKet to="/phuong-dong">Phương Đông</LienKet>
           <button onClick={() => setMoLichSu(true)}>Lịch sử</button>
           {laSo && (
@@ -711,6 +736,26 @@ export default function App() {
           }}
         />
       )}
+      {moThanSo && (
+        <ThanSoHocPanel
+          macDinh={{
+            ten: laSo?.ten || input?.ten || '',
+            ngayISO: ngayISOTuLaSo(input, laSo),
+          }}
+          onClose={() => setMoThanSo(false)}
+        />
+      )}
+      {moCung && (
+        <CungHoangDaoPanel
+          macDinh={{
+            ngayISO: ngayISOTuLaSo(input, laSo),
+            gioChi: input?.gio,
+            kinhDo: input?.kinhDo ?? null,
+          }}
+          onClose={() => setMoCung(false)}
+        />
+      )}
+      {moChiTay && <ChiTayPanel onClose={() => setMoChiTay(false)} />}
     </>
   );
 }

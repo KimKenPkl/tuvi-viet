@@ -12,17 +12,6 @@ export type GiaoDien = 'toi' | 'sang';
 const KHOA = 'tuvi:giao-dien';
 const SU_KIEN = 'tuvi:giao-dien';
 
-export function docGiaoDien(): GiaoDien {
-  if (typeof window === 'undefined') return 'toi';
-  try {
-    const v = window.localStorage.getItem(KHOA);
-    if (v === 'sang' || v === 'toi') return v;
-  } catch {
-    /* chế độ riêng tư có thể chặn localStorage */
-  }
-  return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'sang' : 'toi';
-}
-
 export function apGiaoDien(g: GiaoDien): void {
   const r = document.documentElement;
   r.dataset.giaoDien = g;
