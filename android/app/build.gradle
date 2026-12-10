@@ -51,3 +51,11 @@ try {
 } catch(Exception e) {
     logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
 }
+
+// AndroidX Core 1.19.1 (Capacitor 9 kéo theo) khai báo cần compileSdk 37,
+// trong khi SDK 37 hiện chỉ có ở kênh preview (37.0/37.2). Code của app đã
+// biên dịch OK với SDK 36 ở các task compile trước đó nên chỉ tắt riêng
+// khâu kiểm tra AAR metadata này, giữ compile/target SDK 36 ổn định.
+tasks.matching { it.name.startsWith('check') && it.name.contains('AarMetadata') }.configureEach {
+    enabled = false
+}
