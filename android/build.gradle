@@ -28,12 +28,3 @@ task clean(type: Delete) {
     delete rootProject.buildDir
 }
 
-// Áp cho MỌI module (kể cả :capacitor-android): AndroidX Core 1.19.1 khai
-// báo cần compileSdk 37 trong khi SDK 37 chỉ có ở kênh preview. Module app
-// đã tắt riêng task này; module thư viện của Capacitor cũng cần tắt, nếu
-// không :capacitor-android:checkDebugAarMetadata vẫn chặn build.
-subprojects {
-    tasks.matching { it.name.startsWith('check') && it.name.contains('AarMetadata') }.configureEach {
-        enabled = false
-    }
-}
